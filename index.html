@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+
+  <title>Chung's Teriyaki</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chung's Teriyaki">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #171717;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    main { padding: 30px; }
+
+    h1 { font-size: 30px; }
+
+    p { color: #ccc; }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 16px 30px;
+      background: #c62828;
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>CHUNG'S TERIYAKI</h1>
+    <p>Fresh Food. Easy Online Ordering.</p>
+    <p>Order your favorite food online.</p>
+
+    <a href="https://www.ordertogo.com/restaurants/chung/mesh">
+      ORDER ONLINE
+    </a>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js');
+    }
+
+    const orderUrl =
+      'https://www.ordertogo.com/restaurants/chung/mesh';
+
+    if (new URLSearchParams(location.search).get('launch') === '1') {
+      window.location.replace(orderUrl);
+    }
+  </script>
+</body>
+</html>
